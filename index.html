@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  </head>
+
+  <body>
+    <!-- header -->
+    <header class="flex justify-center mt-8">
+        <h1 class="text-3xl font-bold">Data Mahasiswa</h1>
+    </header>
+    <!-- akhir header -->
+
+    <!-- main section -->
+    <main class="m-auto w-5/6 p-5">
+        <div class="mx-20">
+            <button class="rounded-full px-5 py-2 bg-sky-500 text-white mb-5 hover:bg-sky-700" id="add">Tambah Siswa</button>
+            <div class="flex place-content-between mx-5 my-4">
+              <p>Jumlah Siswa : <span id="jmlMhs">0</span></p>
+              
+              <select name="filter" id="filter" class="border">
+                <option value="semua" selected>Semua</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Perempuan">Perempuan</option>
+              </select>
+            </div>
+        </div>
+        <div class="flex justify-center">
+
+          <!-- table -->
+          <table class="table-auto border-collapse border border-black p-2 w-5/6">
+            <caption class="caption-bottom text-xs">
+              Data Mahasiswa Universitas Pamulang Kelas 03TPLM001
+            </caption>
+            <thead>
+              <tr>
+                <th class="border border-black p-2">No.</th>
+                <th class="border border-black p-2">Nama</th>
+                <th class="border border-black p-2">Jenis Kelamin</th>
+                <th class="border border-black p-2">Alamat</th>
+                <th class="border border-black p-2">Tanggal Lahir</th>
+                <th class="border border-black p-2">Prodi</th>
+                <th class="border border-black p-2">Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="displayOutput"></tbody>
+          </table>
+          <!-- akhir tabel -->
+        </div>
+    </main>
+    <!-- akhir main section -->
+
+    <section id="input" class="flex flex-col items-center border w-2xl p-10 bg-gray-100 rounded fixed top-10 z-100 bottom-10 left-100 right-100 invisible">
+      <h2 class="inline-block text-2xl font-bold mb-10">Tambah Data Mahasiswa</h2>
+      <div class="flex w-2xl flex-col my-5 mx-auto gap-4">
+        <div class="w-xl flex place-content-evenly">
+        <label for="nama" class="">Nama : </label>
+      <input type="text" placeholder="Masukkan nama mahasiswa..." id="nama" class="border w-80 rounded p-1" class="block">
+      </div>
+
+      <div class="w-xl flex place-content-evenly">
+        <label for="jenis-kelamin" class="inline-block">Jenis Kelamin : </label>
+      <select name="jenis-kelamin" id="jenis-kelamin" class="w-70 border p-1 rounded">
+        <option value="Laki-laki">Laki-laki</option>
+        <option value="Perempuan">Perempuan</option>
+      </select>
+      </div>
+
+      <div class="w-xl flex place-content-evenly">
+        <label for="alamat">Alamat : </label>
+        <input type="text" id="alamat" class="border rounded w-80 p-1">
+      </div>
+
+      <div class="w-xl flex place-content-evenly">
+        <label for="tgl-lahir">Tanggal Lahir :</label>
+        <input type="date" id="tgl-lahir" class="border p-1 w-70 rounded">
+      </div>
+      
+      <div class="w-xl flex place-content-evenly">
+        <label for="prodi">Prodi :</label>
+        <input type="text" id="prodi" class="border w-80 p-1 rounded">
+      </div>
+      </div>
+
+      <button class="border rounded-full bg-sky-500 px-5 py-1 text-white hover:bg-sky-700 mt-10" id="simpan">Tambah</button>
+
+      <button class="text-red-500 text-2xl absolute top-0 right-5 hover:font-bold" id="closeBtn" type="submit">&times;</button>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
