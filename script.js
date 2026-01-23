@@ -13,6 +13,7 @@ const jenisKelamin = document.getElementById("jenis-kelamin");
 const alamat = document.getElementById("alamat");
 const tglLahir = document.getElementById("tgl-lahir");
 const prodi = document.getElementById("prodi");
+const search = document.getElementById("search");
 
 
 // tempat data mahasiswa disimpan
@@ -25,7 +26,12 @@ let nomor = 0;
 function displayElement(){
     display.innerHTML = "";
 
-    const filteredMhs = filter.value == "semua" ? mahasiswa : mahasiswa.filter(data => data.jenisKelamin == filter.value);
+    // filter mahasiswa berdasarkan jenis kelamin
+    let filteredMhs = filter.value == "semua" ? mahasiswa : mahasiswa.filter(data => data.jenisKelamin == filter.value);
+
+    // filter mahasiswa berdasarkan nama
+    const keyword = search.value.toLowerCase();
+    filteredMhs = filteredMhs.filter(data => data.nama.toLowerCase().includes(keyword));
 
     if(filteredMhs.length == 0){
         jml.innerHTML = 0;
@@ -59,6 +65,8 @@ function hapusMhs(index,nama){
         displayElement();
     }
 }
+
+
 // event listener
 
 displayElement();
@@ -133,4 +141,8 @@ display.addEventListener("click", (e)=>{
         inputField.classList.remove("invisible");
         save.textContent = "Perbarui Data";
     }
+})
+
+search.addEventListener("input", ()=>{
+    displayElement();
 })
